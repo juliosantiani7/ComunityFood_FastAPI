@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-title"><p class="overline">MI CUENTA</p><h1>Mi perfil</h1><p>Tu cuenta y el perfil con el que participas en ComunityFood.</p></div><section class="card compose readable"><form class="stack" method="post" action="/profile"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Nombre<input name="name" value="{{ u.name }}" required maxlength="80"></label><label>Correo<input value="{{ u.email }}" readonly></label><label>Perfil<input value="{{ {'dueno':'Dueño','cliente':'Cliente','trabajador':'Trabajador'}[u.role] }}" readonly></label><button>Guardar nombre</button></form></section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% from '_icons.html' import icon %}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title><link rel="stylesheet" href="/static/css/app.css"><script defer src="/static/js/app.js"></script></head>
+<body>{% include '_icons.html' %}
+{% if u %}
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="/home"><img src="/static/images/logo.svg" alt=""><span>Comunity<b>Food</b></span></a>
+<nav aria-label="Navegación">
+{% if u.role=='cliente' %}
+<a class="{{ 'active' if nav=='home' }}" href="/home">{{ icon('home') }} Inicio</a>
+<a class="{{ 'active' if nav=='restaurants' }}" href="/restaurants">{{ icon('search') }} Buscar restaurantes</a>
+<a class="{{ 'active' if nav=='reviews' }}" href="/my-reviews">{{ icon('star') }} Mis reseñas</a>
+{% else %}
+<a class="{{ 'active' if nav=='home' }}" href="/dashboard{% if selected %}?rid={{ selected.id }}{% endif %}">{{ icon('home') }} Panel principal</a>
+{% if u.role=='dueno' %}<a class="{{ 'active' if nav=='restaurants' }}" href="/manage/restaurants">{{ icon('shop') }} Mis restaurantes</a>{% endif %}
+{% if selected %}
+<a class="{{ 'active' if nav=='reviews' }}" href="/manage/{{ selected.id }}/reviews">{{ icon('star') }} Reseñas</a>
+<a class="{{ 'active' if nav=='ai' }}" href="/manage/{{ selected.id }}/ai">{{ icon('ai') }} Análisis con IA</a>
+{% if u.role=='dueno' %}<a class="{{ 'active' if nav=='team' }}" href="/manage/{{ selected.id }}/team">{{ icon('team') }} Trabajadores</a>{% endif %}
+{% endif %}{% endif %}
+<a class="{{ 'active' if nav=='profile' }}" href="/profile">{{ icon('user') }} Mi perfil</a>
+</nav>
+<form class="logout" action="/logout" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button>{{ icon('logout') }} Cerrar sesión</button></form>
+<span class="sidebar-foot">Proyecto académico · UPC</span>
+</aside>
+<div class="workspace">
+<header class="topbar">
+{% if u.role=='cliente' %}<form action="/restaurants" class="top-search">{{ icon('search') }}<input name="q" aria-label="Buscar restaurantes" placeholder="Buscar restaurantes..." value="{{ q|default('') }}"></form>
+{% else %}<span class="breadcrumb">Tu restaurante <span>/</span> {{ selected.name if selected else 'ComunityFood' }}</span>{% endif %}
+<a class="account" href="/profile"><span class="avatar">{{ u.name[:1] }}</span><span>{{ u.name }}<small>{{ {'dueno':'Dueño','trabajador':'Trabajador','cliente':'Cliente'}[u.role] }}</small></span></a>
+</header>
+<main class="content">
+{% if notice %}<div class="notice" role="status">{{ notice }}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer>ComunityFood · Entorno académico. Los registros iniciales son ficticios.</footer>
+</div></div>
+{% else %}
+<div class="auth-page">{% if notice %}<div class="notice auth-notice" role="status">{{ notice }}</div>{% endif %}{% block auth %}{% endblock %}</div>
+{% endif %}
+</body></html>

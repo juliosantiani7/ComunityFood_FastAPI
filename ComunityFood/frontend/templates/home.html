@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><div><h1>Descubre restaurantes<br><em>en un solo lugar</em></h1><p>Lee reseñas, comparte tu experiencia y encuentra tu próximo lugar favorito.</p><form action="/restaurants" class="hero-search">{{ icon('search') }}<input name="q" placeholder="Buscar por nombre de restaurante..." aria-label="Nombre del restaurante"><button>Buscar</button></form></div></section>
+<div class="section-head"><h2><span class="gold">★</span> Restaurantes de la comunidad</h2><a href="/restaurants">Ver todos →</a></div>
+{% include '_restaurant_cards.html' %}
+<div class="soft-tip">{{ icon('chat') }} <p>Tu opinión cuenta. Revisa tus comentarios y las respuestas en <a href="/my-reviews">Mis reseñas</a>.</p></div>
+{% endblock %}

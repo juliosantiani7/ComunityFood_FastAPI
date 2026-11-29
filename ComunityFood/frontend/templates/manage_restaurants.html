@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% macro restaurant_fields(r=none) %}
+<label>Nombre<input name="name" value="{{ r.name if r else '' }}" required maxlength="100"></label>
+<div class="field-pair"><label>Tipo de comida<input name="cuisine" value="{{ r.cuisine if r else '' }}" required maxlength="60"></label><label>Distrito<input name="district" value="{{ r.district if r else '' }}" required maxlength="60"></label></div>
+<label>Dirección<input name="address" value="{{ r.address if r else '' }}" required maxlength="180"></label>
+<label>Descripción<textarea name="description" required maxlength="1000" rows="3">{{ r.description if r else '' }}</textarea></label>
+{% endmacro %}
+{% block content %}
+<div class="page-title"><p class="overline">GESTIÓN DEL DUEÑO</p><h1>Mis restaurantes</h1><p>Mantén la información de cada local y sus accesos por separado.</p></div>
+<div class="two-columns"><div class="stack">
+{% for r in restaurants %}<article class="card manage-card"><div class="section-head"><h2>{{ r.name }}</h2><span class="badge">{{ 'Visible' if r.active else 'Inactivo' }}</span></div><p class="muted">{{ r.cuisine }} · {{ r.district }}</p><div class="actions"><a class="button" href="/dashboard?rid={{ r.id }}">Abrir panel</a><a href="/manage/{{ r.id }}/team">Trabajadores →</a></div><details class="edit-details"><summary>Editar información</summary><form class="stack" method="post" action="/manage/restaurants/{{ r.id }}"><input type="hidden" name="csrf" value="{{ csrf }}">{{ restaurant_fields(r) }}<label class="checkbox"><input name="active" type="checkbox" {{ 'checked' if r.active }}> Visible en el directorio</label><button>Guardar cambios</button></form></details></article>{% else %}<div class="empty">Registra tu primer restaurante con el formulario.</div>{% endfor %}
+</div><aside class="card compose"><h2>Registrar restaurante</h2><form class="stack" method="post" action="/manage/restaurants"><input type="hidden" name="csrf" value="{{ csrf }}">{{ restaurant_fields() }}<button>Registrar local</button></form></aside></div>
+{% endblock %}

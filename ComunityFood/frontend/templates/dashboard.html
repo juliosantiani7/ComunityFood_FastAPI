@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block content %}
+<section class="welcome"><img src="/static/images/shop.svg" alt=""><div><h1>¡Hola, {{ u.name.split()[0] }}!</h1><p>Gestiona tu restaurante y descubre lo que dicen tus clientes.</p></div>
+{% if locals %}<form action="/dashboard" class="restaurant-selector"><label>Selecciona un restaurante<select name="rid" data-auto-submit>{% for r in locals %}<option value="{{ r.id }}" {{ 'selected' if selected and selected.id==r.id }}>{{ r.name }}</option>{% endfor %}</select></label><noscript><button>Abrir</button></noscript></form>{% endif %}</section>
+{% if selected %}
+<div class="stats-grid">
+<div class="card stat"><span class="stat-icon blue">{{ icon('chat') }}</span><div><p>Total de reseñas</p><strong>{{ stats.total }}</strong></div></div>
+<div class="card stat"><span class="stat-icon green">☺</span><div><p>Opiniones positivas</p><strong>{{ stats.positive ~ '%' if stats.analyzed else '—' }}</strong></div></div>
+<div class="card stat"><span class="stat-icon red">☹</span><div><p>Opiniones negativas</p><strong>{{ stats.negative ~ '%' if stats.analyzed else '—' }}</strong></div></div>
+<a class="card stat" href="/manage/{{ selected.id }}/reviews?state=Pendiente"><span class="stat-icon blue">{{ icon('clock') }}</span><div><p>Pendientes de respuesta</p><strong>{{ stats.pending }} <span class="blue-text">→</span></strong></div></a>
+</div>
+<div class="dashboard-grid">
+<section class="card sentiments"><h2>Resumen de sentimientos</h2><div class="sentiment-body"><div class="donut" style="--positive:{{ stats.positive }}%;--neutral:{{ stats.positive+stats.neutral }}%;{% if not stats.analyzed %}background:#e8eef7{% endif %}"><span>{{ stats.analyzed }}<small>analizadas</small></span></div><ul class="legend"><li><i class="positive"></i>Positivas <b>{{ stats.positive }}%</b></li><li><i class="neutral"></i>Neutrales <b>{{ stats.neutral }}%</b></li><li><i class="negative"></i>Negativas <b>{{ stats.negative }}%</b></li></ul></div><p class="caption">Base: {{ stats.analyzed }} de {{ stats.total }} reseñas. {% if stats.missing %}{{ stats.missing }} sin analizar.{% endif %}</p></section>
+<section class="card latest"><div class="section-head"><h2>Últimas reseñas</h2><a href="/manage/{{ selected.id }}/reviews">Ver todas →</a></div>{% for r in rows[:2] %}<div class="mini-review"><strong>{{ r.author }}</strong><p class="stars">{{ '★'*r.stars }}</p><p>{{ r.comment }}</p><span class="badge {{ 'responded' if r.response else 'pending' }}">{{ r.state }}</span></div>{% else %}<p class="muted">Cuando los clientes publiquen, aparecerán aquí.</p>{% endfor %}</section>
+<section class="ai-promo"><img src="/static/images/robot.svg" alt=""><div><h2>✧ Consulta con IA</h2><p>Pregunta sobre tus reseñas y obtén sugerencias para revisarlas.</p><a class="button" href="/manage/{{ selected.id }}/ai">Abrir agente de IA →</a></div></section>
+</div>
+{% else %}<div class="empty">{% if u.role=='dueno' %}Aún no tienes restaurantes. <a href="/manage/restaurants">Registra el primero</a>.{% else %}No tienes restaurantes autorizados. El dueño debe invitarte o restablecer tu acceso.{% endif %}</div>{% endif %}
+{% endblock %}

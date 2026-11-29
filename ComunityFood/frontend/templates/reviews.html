@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-title"><p class="overline">{{ selected.name }}</p><h1>Reseñas del restaurante</h1><p>Atiende las pendientes y conserva el historial de respuestas.</p></div>
+<form class="filters">
+<label>Estado<select name="state"><option value="">Todos</option>{% for val in ['Pendiente','Respondida'] %}<option {{ 'selected' if filters.state==val }}>{{ val }}</option>{% endfor %}</select></label>
+<label>Sentimiento<select name="sentiment"><option value="">Todos</option>{% for val in ['positive','neutral','negative','none'] %}<option value="{{ val }}" {{ 'selected' if filters.sentiment==val }}>{{ sentiment_name(val) }}</option>{% endfor %}</select></label>
+<label>Calificación<select name="stars"><option value="">Todas</option>{% for val in range(5,0,-1) %}<option value="{{ val }}" {{ 'selected' if filters.stars==val|string }}>{{ val }} estrellas</option>{% endfor %}</select></label>
+<label>Desde<input type="date" name="since" value="{{ filters.since }}"></label><button>Filtrar</button><a href="/manage/{{ selected.id }}/reviews">Limpiar</a></form>
+<div class="section-head"><h2>{{ rows|length }} reseñas</h2><a href="/manage/{{ selected.id }}/ai">Consultar con IA →</a></div>
+<div class="review-list readable">{% for r in rows %}<article class="card review">{% include '_review.html' %}
+{% if not r.response %}
+<form class="stack" action="/manage/{{ selected.id }}/reviews/{{ r.id }}/reply" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ r.version }}"><label>Respuesta del restaurante<textarea name="response" rows="3" required maxlength="1000" placeholder="Escribe una respuesta para este cliente"></textarea></label><button>Publicar respuesta</button></form>
+{% endif %}</article>{% else %}<div class="empty">No hay reseñas con estos filtros.</div>{% endfor %}</div>
+{% endblock %}

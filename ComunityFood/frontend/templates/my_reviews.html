@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-title"><p class="overline">MI ACTIVIDAD</p><h1>Mis reseñas</h1><p>Revisa tus experiencias y las respuestas de los restaurantes.</p></div>
+<div class="review-list readable">{% for r in rows %}<article class="card review"><a class="restaurant-label" href="/restaurants/{{ r.restaurant_id }}">{{ r.restaurant }} →</a>{% include '_review.html' %}
+{% if not r.response %}
+<details class="edit-details"><summary>Editar comentario</summary><form class="stack" action="/my-reviews/{{ r.id }}/edit" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ r.version }}"><label>Calificación<select name="stars">{% for i in range(5,0,-1) %}<option value="{{ i }}" {{ 'selected' if r.stars==i }}>{{ i }} estrellas</option>{% endfor %}</select></label><label>Comentario<textarea name="comment" rows="3" maxlength="1000" required>{{ r.comment }}</textarea></label><button>Guardar cambios</button></form></details>
+<form class="delete-form" action="/my-reviews/{{ r.id }}/delete" method="post" data-confirm="¿Eliminar esta reseña pendiente?"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ r.version }}"><button class="text-button danger">Eliminar reseña</button></form>
+{% else %}<small class="muted">La reseña respondida se conserva como historial y ya no se puede modificar.</small>{% endif %}</article>{% else %}<div class="empty">Todavía no publicaste reseñas. <a href="/restaurants">Buscar un restaurante</a>.</div>{% endfor %}</div>
+{% endblock %}

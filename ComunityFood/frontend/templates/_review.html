@@ -1,0 +1,4 @@
+<div class="review-top"><div class="review-author"><span class="avatar pale">{{ r.author[:1] }}</span><div><strong>{{ r.author }}</strong><small>#{{ r.id }} · {{ r.created }}{% if r.edited %} · Editada{% endif %}</small></div></div><span class="badge {{ 'responded' if r.response else 'pending' }}">{{ r.state }}</span></div>
+<div class="review-rating"><span class="stars">{{ '★' * r.stars }}<span class="empty-stars">{{ '★' * (5-r.stars) }}</span></span>{% if u.role!='cliente' %}<span class="sentiment {{ r.sentiment or 'none' }}">{{ sentiment_name(r.sentiment) }}</span>{% endif %}</div>
+<p class="comment">{{ r.comment }}</p>
+{% if r.response %}<div class="response"><strong>Respuesta del restaurante</strong><p class="comment">{{ r.response }}</p></div>{% endif %}

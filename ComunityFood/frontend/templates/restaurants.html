@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-title"><p class="overline">COMUNIDAD GASTRONÓMICA</p><h1>Buscar restaurantes</h1><p>Encuentra los establecimientos registrados en ComunityFood.</p></div>
+<form action="/restaurants" class="filter-search">{{ icon('search') }}<input name="q" value="{{ q }}" placeholder="Nombre completo o parcial" aria-label="Nombre del restaurante"><button>Buscar</button></form>
+<div class="section-head"><h2>{{ restaurants|length }} resultados</h2></div>{% include '_restaurant_cards.html' %}
+{% endblock %}

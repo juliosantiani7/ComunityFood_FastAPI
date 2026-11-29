@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block auth %}
+<div class="login-photo" aria-hidden="true"></div><img class="login-shop" src="/static/images/shop.svg" alt="">
+<header class="auth-brand"><img src="/static/images/logo.svg" alt=""><h1>Comunity<b>Food</b></h1><p>Descubre, opina y mejora la experiencia gastronómica</p></header>
+<section class="auth-card">
+<h2>Iniciar sesión</h2><p class="muted center">Accede a tu cuenta para continuar</p>
+<form method="post" action="/login" class="stack">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<fieldset class="roles"><legend class="sr-only">Tipo de cuenta</legend>
+<label><input type="radio" name="role" value="dueno" checked><span>{{ icon('user') }} Soy dueño</span></label>
+<label><input type="radio" name="role" value="trabajador"><span>{{ icon('team') }} Soy trabajador</span></label>
+<label><input type="radio" name="role" value="cliente"><span>{{ icon('user') }} Soy cliente</span></label></fieldset>
+<label>Correo electrónico<input name="email" type="email" autocomplete="username" required placeholder="tu@correo.com" maxlength="160"></label>
+<label>Contraseña<div class="password-field"><input name="password" type="password" autocomplete="current-password" required maxlength="128"><button type="button" class="show-password" aria-label="Mostrar contraseña">Ver</button></div></label>
+<button class="primary wide">Ingresar {{ icon('arrow') }}</button></form>
+<div class="separator">¿No tienes una cuenta?</div><a class="button outline wide" href="/register">Registrarse</a>
+<details class="demo-details"><summary>Cuentas para probar el proyecto</summary><p>Correos: cliente@demo.test · dueno@demo.test · trabajador@demo.test</p><p>Contraseña de las tres cuentas: <code>Comunity2026!</code></p><small>Solo existen después de arrancar con iniciar.py.</small></details>
+</section><p class="auth-foot">ComunityFood · Proyecto académico</p>
+{% endblock %}
